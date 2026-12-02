@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scent Walls · Presentation</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#F6F4EF;--paper:#FDFCF9;--ink:#1C1B24;--soft:#4A4858;--light:#EDEBF2;--muted:#B9B6C8;--lav:#6E4FC9;--blue:#3A6FE0;--mint:#E2B100;--mintdk:#7A5B00;--sage:#3F7A2C;--orange:#D9731A;--line:#DEDAD1}
+body{font-family:'Inter',Arial,sans-serif;color:var(--ink)}
+section{padding:128px;background:var(--bg);color:var(--ink)}
+section.dark{background:var(--ink);color:var(--light)}
+.bar{position:absolute;left:0;top:0;width:1920px;height:14px;background:linear-gradient(90deg,#6E4FC9,#3A6FE0,#2AB5A5,#7CB342,#E2B100,#7CB342,#3F7A2C,#D9731A)}
+.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:24px;letter-spacing:3px;color:var(--lav);margin:0 0 20px}
+.dark .eyebrow{color:#B7A4F0}
+h1{font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:112px;line-height:1.02;margin:0}
+h2{font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:64px;line-height:1.06;margin:0 0 44px}
+h3{font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:36px;line-height:1.15;margin:0 0 14px}
+p{font-size:24px;line-height:1.45;margin:0}
+.lead{font-size:32px;line-height:1.42;color:var(--soft)}
+.dark .lead{color:var(--muted)}
+.cols{display:flex;gap:40px}
+.col{flex:1;display:flex;flex-direction:column;gap:20px}
+.card{flex:1;background:var(--paper);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:12px;border:2px solid var(--line)}
+.card p{color:var(--soft)}
+.card .k{font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:24px;color:var(--ink)}
+.dark .card{background:#26252F;border-color:#34333F}
+.dark .card p{color:var(--muted)}
+.dark .card h3{color:var(--light)}
+.tag{font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:24px;letter-spacing:2px}
+.t-lav{color:var(--lav)}.t-mint{color:var(--mintdk)}.t-sage{color:var(--sage)}.t-orange{color:var(--orange)}
+.top-lav{border-top:10px solid var(--lav)}.top-mint{border-top:10px solid var(--mint)}.top-sage{border-top:10px solid var(--sage)}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;font-size:72px;line-height:1}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--soft)}
+.dark .foot{color:var(--muted)}
+section.withfoot{padding:128px 128px 160px}
+table{font-family:'Inter',Arial,sans-serif;font-size:24px;color:var(--ink);width:1664px}
+.dark table{color:var(--light)}
+.shot{border-radius:16px;object-fit:cover}
+.caption{font-size:24px;color:var(--soft)}
+.dark .caption{color:var(--muted)}
+.rule{border-top:2px solid var(--line);margin:8px 0}
+.q{font-family:'Space Grotesk',Arial,sans-serif;font-weight:500;font-size:48px;line-height:1.2}
+.fade-in{animation:rise 700ms ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.card .t-lav{color:var(--lav)}.card .t-mint{color:var(--mintdk)}.card .t-sage{color:var(--sage)}.card .t-orange{color:var(--orange)}
+
+html,body{margin:0;height:100%;background:#0E0D12;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none}
+#stage>section.on{display:block}
+section *{box-sizing:border-box}
+x-shape{display:block;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
+aside{display:none}
+#hud{position:fixed;right:16px;bottom:12px;font:13px Inter,Arial,sans-serif;color:#9a97a8;display:flex;gap:10px;align-items:center;z-index:5}
+#hud button{font:600 13px Inter,Arial,sans-serif;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #3a3946;background:#1c1b24;color:#eceaf2;cursor:pointer}
+#notes{position:fixed;left:16px;bottom:12px;right:280px;font:15px/1.4 Inter,Arial,sans-serif;color:#d8d5e4;background:rgba(20,19,26,.92);padding:10px 14px;border-radius:10px;display:none;z-index:5}
+.fragment{opacity:1}
+</style></head><body>
+<div id="stage">
+<section id="cover" class="dark" data-transition="fade">
+<div class="bar"></div>
+<div style="display:flex;flex-direction:column;justify-content:space-between;height:824px">
+<div>
+<p class="eyebrow">EXPERIMENTAL WORKSHOP · OLFACTORY SYSTEMS</p>
+<h1 class="fade-in" style="width:1400px">Scent Walls</h1>
+<p class="lead" style="width:1300px;margin-top:32px">A continuous olfactory landscape of Mint, Lavender and Sage, designed from essential-oil research and EEG data, for desktop and Meta Quest 3.</p>
+</div>
+<div style="display:flex;gap:40px;align-items:flex-end">
+<div style="flex:1"><p class="tag" style="color:#F2CF4A">MINT · FOCUS</p><p style="color:var(--muted)">yellow · silence</p></div>
+<div style="flex:1"><p class="tag" style="color:#B7A4F0">LAVENDER · CALM</p><p style="color:var(--muted)">blue + purple · deep sea</p></div>
+<div style="flex:1"><p class="tag" style="color:#9CCB7E">SAGE · RECALL</p><p style="color:var(--muted)">green + orange · distant forest</p></div>
+<div style="flex:1"><p style="color:var(--muted)">Nihan Dal<br>2 December 2026</p></div>
+</div>
+</div>
+<aside>Scent Walls translates three essential oils into one walkable, touchable space. Every colour, sound and wall behaviour comes from the research and the EEG session.</aside>
+</section>
+
+<section id="concept">
+<div class="bar"></div>
+<p class="eyebrow">01 · CONCEPT DEVELOPMENT</p>
+<h2>A space that is made of scent, not filled with it</h2>
+<div class="cols">
+<div class="card"><p class="k">CONCEPT</p><p>Three essential oils become three spaces that flow into one another with no border, like the bands of a rainbow. The walls themselves hold the scent: they breathe it out as coloured mist, and release more when you touch them.</p></div>
+<div class="card"><p class="k">RESEARCH QUESTION</p><p>Can the measured and documented effects of Mint, Lavender and Sage (alertness, calm, memory) be translated into spatial, chromatic and acoustic parameters that a visitor reads intuitively, and can touch become the trigger for scent release?</p></div>
+<div class="card"><p class="k">INTENDED EXPERIENCE</p><p>Start in silent yellow Mint to focus. Drift towards Lavender’s blue–purple calm and a deep, distant sea, or towards Sage’s green–orange light and a far-away forest. Push the walls to breathe out scent.</p></div>
+</div>
+<aside>The project began from the EEG session: Mint drew the strongest response, so it became the start and the quietest, most focused space.</aside>
+</section>
+
+<section id="spaces" class="dark">
+<div class="bar"></div>
+<p class="eyebrow">01 · THREE SPACES, ONE CONTINUUM</p>
+<h2>Lavender ← Mint → Sage, with no line between them</h2>
+<div style="height:24px;border-radius:12px;background:linear-gradient(90deg,#6E4FC9,#3A6FE0,#2AB5A5,#7CB342,#E2B100,#7CB342,#3F7A2C,#D9731A);margin-bottom:40px"></div>
+<div class="cols">
+<div class="card top-lav"><p class="tag" style="color:#B7A4F0">LAVENDER</p><h3>Calm</h3><p>Blue + purple. Rod walls rise like wave crests. A slow, deep sea far away.</p><p>Core at z = +45 m.</p></div>
+<div class="card top-mint"><p class="tag" style="color:#F2CF4A">MINT</p><h3>Focus</h3><p>Yellow. A tall slat cocoon with benches and one ring that breathes 6 times a minute. Silence.</p><p>Start, core at z = 0 m.</p></div>
+<div class="card top-sage"><p class="tag" style="color:#9CCB7E">SAGE</p><h3>Recall</h3><p>Green + orange. A warm cocoon under a low light whose particles drift in. A distant forest.</p><p>Core at z = −45 m.</p></div>
+</div>
+<p class="lead" style="margin-top:40px;width:1600px">Each scent is at full strength within 10 m of its core and fades out by 34 m, so neighbours always overlap.</p>
+</section>
+
+<section id="oils" class="withfoot">
+<div class="bar"></div>
+<p class="eyebrow">02 · SCIENTIFIC RESEARCH · ORIGINS AND CHEMISTRY</p>
+<h2>Three Lamiaceae oils, three chemistries</h2>
+<div class="cols">
+<div class="card top-mint"><p class="tag t-mint">PEPPERMINT</p><h3>Mentha × piperita</h3><p><b>Origin:</b> a hybrid mint; ISO 856 covers oils from the USA, UK, France, Italy, India and China.</p><p><b>Key constituents:</b> menthol 30–55 %, menthone 14–32 %, 1,8-cineole 3.5–14 %.</p><p><b>Character:</b> cooling, sharp, alerting.</p></div>
+<div class="card top-lav"><p class="tag t-lav">LAVENDER</p><h3>Lavandula angustifolia</h3><p><b>Origin:</b> native to the Mediterranean; Bulgaria, the UK and France lead oil production.</p><p><b>Key constituents:</b> linalool 25–38 %, linalyl acetate 25–45 % (ISO 3515).</p><p><b>Character:</b> soft, floral, sedating.</p></div>
+<div class="card top-sage"><p class="tag t-sage">SAGE</p><h3>Salvia officinalis</h3><p><b>Origin:</b> Dalmatian sage, native to the Balkans and the Adriatic coast.</p><p><b>Key constituents:</b> α-thujone 18–43 %, camphor 4.5–24.5 %, 1,8-cineole 5.5–13 %.</p><p><b>Character:</b> herbal, camphoraceous, clearing.</p></div>
+</div>
+<p class="foot">Evidence status: literature-derived ranges (ISO 856, ISO 3515, commercial sage oils), not batch analyses. Composition shifts with origin, plant organ, harvest, distillation and storage (Sharmeen et al. 2021).</p>
+<aside>All three belong to the mint family, Lamiaceae, yet their dominant molecules differ: a cyclic alcohol (menthol), an acyclic alcohol and its ester (linalool, linalyl acetate), and bicyclic ketones (thujone, camphor).</aside>
+</section>
+
+<section id="pathways">
+<div class="bar"></div>
+<p class="eyebrow">02 · NEUROLOGICAL AND PHYSIOLOGICAL EFFECTS</p>
+<h2>From molecule to memory in two synapses</h2>
+<div style="display:flex;align-items:center;gap:16px;margin-bottom:48px">
+<div class="card" style="flex:none;width:300px;padding:28px"><p class="k">Odour molecule</p><p>volatile, under 300 Da</p></div>
+<x-shape kind="arrow-right" style="width:56px;height:28px;background:#B9B6C8"></x-shape>
+<div class="card" style="flex:none;width:300px;padding:28px"><p class="k">Olfactory receptors</p><p>~300 active receptor genes</p></div>
+<x-shape kind="arrow-right" style="width:56px;height:28px;background:#B9B6C8"></x-shape>
+<div class="card" style="flex:none;width:300px;padding:28px"><p class="k">Bulb → piriform</p><p>primary olfactory cortex</p></div>
+<x-shape kind="arrow-right" style="width:56px;height:28px;background:#B9B6C8"></x-shape>
+<div class="card" style="flex:none;width:420px;padding:28px;border-color:#6E4FC9"><p class="k">Amygdala + hippocampus</p><p>emotion and memory; then OFC and insula</p></div>
+</div>
+<div class="cols">
+<div class="card top-mint"><p class="tag t-mint">MINT · ALERTING</p><p>Menthol also acts on the trigeminal nerve through the cold receptor TRPM8, so it is felt as cooling as well as smelled. Peppermint aroma raised alertness and memory scores.</p></div>
+<div class="card top-lav"><p class="tag t-lav">LAVENDER · RELAXING</p><p>Inhaled lavender oil changed autonomic measures (blood pressure, heart rate, skin temperature) and EEG power towards relaxation.</p></div>
+<div class="card top-sage"><p class="tag t-sage">SAGE · CHOLINERGIC</p><p>Sage monoterpenoids inhibit cholinesterase; acute doses improved word recall and speed of memory, with more alertness and calm.</p></div>
+</div>
+<aside>Odours reach the amygdala and hippocampus more directly than any other sense, which is why scent is so tightly bound to emotion and memory.</aside>
+</section>
+
+<section id="memory" class="dark">
+<div class="bar"></div>
+<p class="eyebrow">02 · SCENT AND MEMORY</p>
+<h2>The scent–memory link is real, but selective</h2>
+<div class="cols" style="gap:48px">
+<div class="col">
+<div class="card"><p class="k">Anatomy</p><p>Bulb and piriform cortex project straight to the amygdala and hippocampus; the amygdala sits one synapse from the receptors.</p></div>
+<div class="card"><p class="k">Meta-analysis, 18 studies (Bobei et al. 2026)</p><p>Odour cues beat other cues for emotional intensity, pleasantness and the sense of being taken back (g ≈ 0.2) and for older memories (g = 0.53), but not for vividness or specificity.</p></div>
+</div>
+<div class="col">
+<div class="card"><p class="k">What triggers recall (Greco-Vuilloud et al. 2025)</p><p>Emotional strength drives recognition; distinctive verbal descriptions help link a scent to its context.</p></div>
+<div class="card" style="border-color:#6E4FC9"><p class="k">Design consequence</p><p>Each space pairs one scent with one colour, one sound and one distinctive name, every visit. We design for emotion and evocation, not for vivid recall of specific episodes.</p></div>
+</div>
+</div>
+<aside>The classic “olfactory LOVER” profile (limbic, old, vivid, emotional, rare) is only partly confirmed; the 2026 meta-analysis supports emotion, pleasantness, evocativeness and age.</aside>
+</section>
+
+<section id="lit">
+<div class="bar"></div>
+<p class="eyebrow">03 · LITERATURE REVIEW</p>
+<h2>What the studies tell the design</h2>
+<table style="font-size:24px">
+<tr><th style="width:24%">Study</th><th style="width:26%">Design</th><th style="width:28%">Finding</th><th style="width:22%">Used for</th></tr>
+<tr><td>Moss et al. 2008, Int J Neurosci</td><td>144 adults: peppermint, ylang-ylang or no aroma</td><td>Peppermint enhanced memory and raised alertness</td><td>Mint = start, focus</td></tr>
+<tr><td>Moss et al. 2003, Int J Neurosci</td><td>Lavender vs rosemary vs control</td><td>Lavender lowered working memory and slowed reactions</td><td>Lavender = rest, not tasks</td></tr>
+<tr><td>Tildesley et al. 2003; 2005</td><td>Placebo-controlled crossover, Latin square, 7-day washout</td><td>Sage improved word recall and speed of memory; alertness and calm rose</td><td>Sage = recall, warm active light</td></tr>
+<tr><td>Moss et al. 2010, Hum Psychopharmacol</td><td>135 adults: two sage aromas or none</td><td>Sage aroma alone can modulate cognition and mood</td><td>Scent breathed from walls</td></tr>
+<tr><td>Sayorwan et al. 2012, J Med Assoc Thai</td><td>20 adults, lavender vs sweet almond oil, 31-channel EEG</td><td>Evidence of a relaxing effect</td><td>Lavender palette; almond as neutral base</td></tr>
+</table>
+<aside>Sayorwan used sweet almond oil as the control; our session also began with almond, which we treat as the neutral baseline window.</aside>
+</section>
+
+<section id="readings">
+<div class="bar"></div>
+<p class="eyebrow">03 · BRIEF READINGS → DESIGN RULES</p>
+<h2>Six readings, six constraints on the system</h2>
+<table>
+<tr><th style="width:34%">Reading</th><th style="width:36%">Key point</th><th style="width:30%">Rule in Scent Walls</th></tr>
+<tr><td>Sharmeen et al. 2021, Molecules</td><td>Oil chemistry varies with geography, organ, harvest, extraction and storage</td><td>Chemistry tagged literature-derived, not batch data</td></tr>
+<tr><td>Chiera et al. 2024, Arch Pharm</td><td>Volatility is required; no algorithm yet predicts odour from structure</td><td>No colour is “computed” from a molecule</td></tr>
+<tr><td>Pannunzi &amp; Nowotny 2019, Front Physiol</td><td>An odour stimulus is concentration in space over time, a plume</td><td>Scent as mist plumes that drift, grow and fade</td></tr>
+<tr><td>Kontaris et al. 2020, Front Behav Neurosci</td><td>Odour and mood influence each other in both directions</td><td>Sound and colour support the scent’s mood</td></tr>
+<tr><td>Greco-Vuilloud et al. 2025, iScience</td><td>Emotion aids recognition; distinctive words aid context recall</td><td>One distinctive name and sign per space</td></tr>
+<tr><td>Bobei et al. 2026, Psychon Bull Rev</td><td>Odour advantage is modest and selective</td><td>No claim of vivid episodic recall</td></tr>
+</table>
+</section>
+
+<section id="precedents">
+<div class="bar"></div>
+<p class="eyebrow">03 · EXPERIMENTAL DESIGN PRECEDENTS</p>
+<h2>How the precedents control what our session could not</h2>
+<table>
+<tr><th style="width:22%">Control</th><th style="width:30%">Precedent practice</th><th style="width:22%">Our session</th><th style="width:26%">Next session</th></tr>
+<tr><td>Order effects</td><td>Latin-square order of conditions (Tildesley 2005)</td><td>Fixed order</td><td>Rotate order per participant</td></tr>
+<tr><td>Carry-over</td><td>7-day washout between doses</td><td>None between scents</td><td>30–60 s clean air, separate strips</td></tr>
+<tr><td>Baseline</td><td>Placebo or no-aroma group; almond oil as control (Sayorwan 2012)</td><td>Almond window only</td><td>60 s scent-free baseline</td></tr>
+<tr><td>Sample</td><td>20–144 participants, 45 per group (Moss 2010)</td><td>One participant</td><td>Whole workshop group</td></tr>
+<tr><td>Measures</td><td>Standard test battery + Bond-Lader mood scales</td><td>EEG indices only</td><td>EEG + 1–7 self-ratings</td></tr>
+<tr><td>Timing</td><td>Fixed, logged exposure times</td><td>No scent markers</td><td>Event column in the recording</td></tr>
+</table>
+</section>
+
+<section id="projects" class="dark">
+<div class="bar"></div>
+<p class="eyebrow">03 · PROJECT PRECEDENTS AT TWO SCALES</p>
+<h2>Systems we learned from, not forms we copied</h2>
+<div class="cols">
+<div class="card"><p class="tag" style="color:#B7A4F0">INTERIOR · RAIN ROOM</p><p>Random International, 2012</p><div class="rule"></div><p><b>Input:</b> visitor position sensed in the room</p><p><b>Computation:</b> rule switches rain off around each body</p><p><b>Interaction:</b> walking carves a dry space</p><p><b>Output:</b> environment answers the body</p><p style="color:#F2CF4A"><b>Transfer:</b> a hand pushing a wall releases scent where it touches.</p></div>
+<div class="card"><p class="tag" style="color:#B7A4F0">BODY · INTER-DREAM</p><p>PluginHUMAN, 2018</p><div class="rule"></div><p><b>Input:</b> EEG + aroma</p><p><b>Computation:</b> brain signals drive a virtual scene</p><p><b>Interaction:</b> lying in a multisensory VR sequence</p><p><b>Output:</b> sound, image and scent together</p><p style="color:#F2CF4A"><b>Transfer:</b> recorded EEG sets the sequence and weight of each scent space.</p></div>
+<div class="card"><p class="tag" style="color:#B7A4F0">SUPPORTING</p><p><b>In the Eyes of the Animal</b> (Marshmallow Laser Feast, 2015): a VR forest with spatial sound and scent, our Sage reference.</p><p><b>Your uncertain shadow (colour)</b> (Olafur Eliasson, 2010): movement changes coloured atmosphere.</p><p style="color:#F2CF4A"><b>Brief direction:</b> Olfactory Landscape, with geography and EEG kept as distinct layers.</p></div>
+</div>
+</section>
+
+<section id="data" class="dark">
+<div class="bar"></div>
+<p class="eyebrow">04 · DATA MAPPING · THE DATA WE USE</p>
+<h2>One EEG session, four scent windows</h2>
+<div class="cols">
+<div class="col">
+<div class="card"><p class="k">Recording</p><p>Student_A (pseudonymous ID), 16 Nov 2026 · 286 s at 1 Hz · attention, meditation, calm, arousal and a validity flag.</p></div>
+<div class="card"><p class="k">Cleaning</p><p>231 of 286 samples valid; the 55 flagged samples (19 %), mostly repeats of the previous value, are excluded.</p></div>
+</div>
+<div class="col">
+<div class="card"><p class="k">Segmentation</p><p>Perfume order almond → mint → sage → lavender. With no time markers, the session is split into four equal windows of about 71 s.</p></div>
+<div class="card"><p class="k">Two cautions</p><p>Lag-1 autocorrelation is 0.85 (attention) and 0.81 (meditation), so a circular-shift test replaces a t-test. Calm and arousal mirror each other (sum ≈ 96.7, r = −0.95), so they count as one axis.</p></div>
+</div>
+</div>
+</section>
+
+<section id="datachart" class="withfoot">
+<div class="bar"></div>
+<p class="eyebrow">04 · WHAT THE DATA SHOWS</p>
+<h2>Mint drew the highest attention and meditation</h2>
+<div class="cols" style="gap:64px">
+<div style="flex:1.5;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:8px;border-bottom:2px solid #DEDAD1"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px">
+<div style="display:flex;align-items:flex-end;gap:14px;height:420px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><p style="font-size:24px;font-weight:600">37.0</p><div style="width:72px;height:296px;background:#9A958A;border-radius:8px 8px 0 0"></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><p style="font-size:24px;color:#4A4858">37.7</p><div style="width:72px;height:302px;background:#9A958A;opacity:.45;border-radius:8px 8px 0 0"></div></div>
+</div>
+<p class="tag">ALMOND</p></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px">
+<div style="display:flex;align-items:flex-end;gap:14px;height:420px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><p style="font-size:24px;font-weight:600">48.8</p><div style="width:72px;height:390px;background:#E2B100;border-radius:8px 8px 0 0"></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><p style="font-size:24px;color:#4A4858">44.4</p><div style="width:72px;height:355px;background:#E2B100;opacity:.45;border-radius:8px 8px 0 0"></div></div>
+</div>
+<p class="tag">MINT</p></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px">
+<div style="display:flex;align-items:flex-end;gap:14px;height:420px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><p style="font-size:24px;font-weight:600">37.7</p><div style="width:72px;height:302px;background:#3F7A2C;border-radius:8px 8px 0 0"></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><p style="font-size:24px;color:#4A4858">28.7</p><div style="width:72px;height:230px;background:#3F7A2C;opacity:.45;border-radius:8px 8px 0 0"></div></div>
+</div>
+<p class="tag">SAGE</p></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px">
+<div style="display:flex;align-items:flex-end;gap:14px;height:420px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><p style="font-size:24px;font-weight:600">33.9</p><div style="width:72px;height:271px;background:#6E4FC9;border-radius:8px 8px 0 0"></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><p style="font-size:24px;color:#4A4858">42.4</p><div style="width:72px;height:339px;background:#6E4FC9;opacity:.45;border-radius:8px 8px 0 0"></div></div>
+</div>
+<p class="tag">LAVENDER</p></div></div>
+<p class="caption">Mean per window, valid samples only. Solid bar = attention, light bar = meditation (0–100 index).</p>
+</div>
+<div class="col" style="gap:24px">
+<div><p class="big t-mint">+9.5</p><p>Mint attention above the session mean (48.8 vs 39.3); 16 % of Mint seconds above 60, against 4–5 % elsewhere.</p></div>
+<div><p class="big t-sage">28.7</p><p>Sage had the lowest meditation: the most activated window.</p></div>
+<div><p class="big t-lav">42.4</p><p>Lavender meditation stayed high while attention was lowest (33.9).</p></div>
+</div>
+</div>
+<p class="foot">Descriptive only: one participant, fixed order, no baseline. In the shift test the differences stay within the signal’s own fluctuation.</p>
+</section>
+<section id="atlas">
+<div class="bar"></div>
+<p class="eyebrow">04 · PARAMETER ATLAS · TWO BRANCHES</p>
+<h2>Every parameter carries its evidence status</h2>
+<div class="cols">
+<div class="card top-lav"><p class="tag t-lav">A · MATERIAL / PHYSICOCHEMICAL</p>
+<p><b>Species and origin</b> · DOCUMENTED (ISO, literature)</p>
+<p><b>Dominant constituents</b> · LITERATURE-DERIVED ranges, no batch GC–MS</p>
+<p><b>Volatility, release</b> · LITERATURE-DERIVED (monoterpenes)</p>
+<p><b>Blend ratio, drops</b> · NOT USED: drops do not give air concentration</p>
+<p><b>Exposure timing</b> · SPECULATIVE: equal windows, no markers</p></div>
+<div class="card top-mint"><p class="tag t-mint">B · PERCEPTUAL / PSYCHOLOGICAL</p>
+<p><b>Intensity, pleasantness, familiarity</b> · NOT YET COLLECTED: 1–7 ratings next session</p>
+<p><b>Memory and place association</b> · NOT YET COLLECTED</p>
+<p><b>Expected effects</b> (alert, calm, recall) · LITERATURE-DERIVED</p></div>
+<div class="card top-sage"><p class="tag t-sage">EEG · MEASURED SIGNAL LAYER</p>
+<p><b>Attention, meditation per window</b> · MEASURED, one participant</p>
+<p><b>Calm / arousal</b> · MEASURED but redundant (r = −0.95)</p>
+<p><b>Signal quality</b> · MEASURED: 19 % flagged invalid</p>
+<p>EEG is scalp potential, not chemistry, memory content or a definite emotion.</p></div>
+</div>
+</section>
+
+<section id="mapping" class="withfoot">
+<div class="bar"></div>
+<p class="eyebrow">04 · MAPPING RULES · DATA → PARAMETER → BEHAVIOUR</p>
+<h2>How the measured data sets the space</h2>
+<table>
+<tr><th style="width:30%">Measured feature</th><th style="width:30%">Rule</th><th style="width:40%">Spatial behaviour</th></tr>
+<tr><td>Mint: highest attention (48.8) and meditation (44.4)</td><td>Strongest response → centre and start</td><td>Largest cocoon (r 3.5 m, 3.4 m tall); silence for focus</td></tr>
+<tr><td>Attention steadiness (SD: Mint 9.9; others 13.5–14.4)</td><td>Lower SD → calmer wall profile</td><td>Mint walls flat; Lavender crests ±0.6 m, Sage ±0.45 m</td></tr>
+<tr><td>Lavender: meditation 42.4 with lowest attention 33.9</td><td>Rest without task → slow rhythm</td><td>Sea swells every 10–15 s, 55 Hz drone, blue–purple</td></tr>
+<tr><td>Sage: lowest meditation 28.7 (most activated)</td><td>Activation + recall literature → warm, moving light</td><td>Orange light, drifting sun particles, distant forest</td></tr>
+<tr><td>Differences within signal fluctuation (shift test)</td><td>Uncertainty → no hard thresholds</td><td>Full strength within 10 m, smooth fade to 34 m</td></tr>
+<tr><td>Calm ≈ 96.7 − arousal</td><td>Redundant → excluded</td><td>Not mapped</td></tr>
+</table>
+<p class="foot">Normalisation: n = (feature − min) / (max − min) across the four windows, e.g. attention n = 1.0 Mint, 0.0 Lavender.</p>
+</section>
+
+<section id="references" class="dark">
+<div class="bar"></div>
+<p class="eyebrow">05 · DESIGN DEVELOPMENT · SPATIAL REFERENCES</p>
+<h2>Two wall languages</h2>
+<div class="cols" style="gap:48px">
+<div class="col">
+<img src="img/ref_rods.png" alt="Sketch of serpentine red rod walls forming a labyrinth with people walking" style="width:808px;height:440px;object-fit:contain;background:#FDFCF9;border-radius:16px">
+<p class="tag" style="color:#B7A4F0">RODS → PASSAGES</p>
+<p class="caption">Thin vertical rods on serpentine lines make porous screens, pockets and openings. Porosity lets mist pass and light filter through.</p>
+</div>
+<div class="col">
+<img src="img/ref_slats.png" alt="Cocoon of stacked wavy wooden slats around a seating area" style="width:808px;height:440px;object-fit:cover;border-radius:16px">
+<p class="tag" style="color:#B7A4F0">SLATS → COCOONS</p>
+<p class="caption">Stacked, wavy horizontal slats close into a canopy over benches: a room to stop in and breathe each scent.</p>
+</div>
+</div>
+</section>
+
+<section id="plan">
+<div class="bar"></div>
+<p class="eyebrow">05 · SPATIAL STUDY · PLAN</p>
+<h2>A 142 m serpentine with three cocoons</h2>
+<div style="position:relative;width:1664px;height:470px">
+<svg width="1664" height="400" viewBox="0 0 1664 400" aria-label="Plan of the serpentine rod-wall corridor with slat cocoons at the three scent cores, coloured by the rainbow gradient from Lavender to Mint to Sage"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6E4FC9"/><stop offset="0.2" stop-color="#3A6FE0"/><stop offset="0.33" stop-color="#2AB5A5"/><stop offset="0.43" stop-color="#7CB342"/><stop offset="0.5" stop-color="#E2B100"/><stop offset="0.6" stop-color="#7CB342"/><stop offset="0.75" stop-color="#3F7A2C"/><stop offset="1" stop-color="#D9731A"/></linearGradient></defs><rect x="32" y="95" width="1600" height="210" fill="url(#g)" opacity="0.28" rx="12"/><polyline points="54.5,128.8 60.2,129.1 65.8,129.6 71.4,130.4 77.1,131.2 82.7,132.3 88.3,133.5 94.0,134.8 99.6,136.3 105.2,137.9 110.9,139.7 116.5,141.5 122.1,143.4 127.8,145.5" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="161.6,158.3 167.2,160.5 172.8,162.6 178.5,164.6 184.1,166.6 189.7,168.4 195.4,170.2 201.0,171.8 206.6,173.4 212.3,174.8 217.9,176.0 223.5,177.1 229.2,178.0 234.8,178.7 240.5,179.3 246.1,179.7 251.7,179.9 257.4,179.9" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="308.1,172.2 313.7,170.5 319.3,168.8 325.0,166.9 330.6,165.0 336.2,163.0 341.9,160.9 347.5,158.8 353.1,156.6 358.8,154.4 364.4,152.3 370.0,150.1 375.7,148.0 381.3,145.9 386.9,143.8 392.6,141.9 398.2,140.0 403.8,138.3 409.5,136.6 415.1,135.1 420.7,133.7" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="454.5,128.8 460.2,128.6 465.8,128.6 471.4,128.8 477.1,129.2 482.7,129.7 488.3,130.4 494.0,131.3 499.6,132.4 505.2,133.6 510.9,134.9 516.5,136.4 522.1,138.1 527.8,139.8 533.4,141.7 539.0,143.6 544.7,145.6 550.3,147.7 555.9,149.8 561.6,152.0 567.2,154.2" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="601.0,166.7 606.6,168.6 612.3,170.3 617.9,172.0 623.5,173.5 629.2,174.9 634.8,176.1 640.5,177.1 646.1,178.1 651.7,178.8 657.4,179.3 663.0,179.7 668.6,179.9 674.3,179.9 679.9,179.7 685.5,179.4 691.2,178.8 696.8,178.1 702.4,177.2 708.1,176.1 713.7,174.9" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="786.9,149.9 792.6,147.8 798.2,145.7 803.8,143.7 809.5,141.7 815.1,139.9 820.7,138.1 826.4,136.5 832.0,135.0 837.6,133.6 843.3,132.4 848.9,131.3 854.5,130.4 860.2,129.7" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="894.0,129.2 899.6,129.7 905.2,130.5 910.9,131.4 916.5,132.4 922.1,133.7 927.8,135.0 933.4,136.6 939.0,138.2 944.7,140.0 950.3,141.8 955.9,143.8 961.6,145.8 967.2,147.9 972.8,150.0 978.5,152.2 984.1,154.4 989.7,156.5 995.4,158.7 1001.0,160.8 1006.6,162.9" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="1040.5,173.6 1046.1,175.0 1051.7,176.2 1057.4,177.2 1063.0,178.1 1068.6,178.8 1074.3,179.4 1079.9,179.7 1085.5,179.9 1091.2,179.9 1096.8,179.7 1102.4,179.3 1108.1,178.8 1113.7,178.0 1119.3,177.1 1125.0,176.0 1130.6,174.8 1136.2,173.4 1141.9,171.9 1147.5,170.3 1153.1,168.5" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="1186.9,156.3 1192.6,154.1 1198.2,151.9 1203.8,149.8 1209.5,147.6 1215.1,145.5 1220.7,143.5 1226.4,141.6 1232.0,139.7 1237.6,138.0 1243.3,136.4 1248.9,134.9 1254.5,133.5 1260.2,132.3 1265.8,131.3 1271.4,130.4" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="1288.3,128.8 1294.0,128.6 1299.6,128.6" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="1333.4,132.5 1339.0,133.8 1344.7,135.2 1350.3,136.7 1355.9,138.3 1361.6,140.1 1367.2,142.0 1372.8,143.9 1378.5,146.0 1384.1,148.0 1389.7,150.2 1395.4,152.3 1401.0,154.5 1406.6,156.7 1412.3,158.9 1417.9,161.0 1423.5,163.1 1429.2,165.1 1434.8,167.0 1440.5,168.9 1446.1,170.6" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="1479.9,178.2 1485.5,178.9 1491.2,179.4 1496.8,179.7 1502.4,179.9 1508.1,179.9 1513.7,179.7 1519.3,179.3 1525.0,178.7 1530.6,178.0 1536.2,177.0 1541.9,175.9 1547.5,174.7 1553.1,173.3 1558.8,171.8 1564.4,170.1 1570.0,168.4 1575.7,166.5 1581.3,164.5 1586.9,162.5 1592.6,160.4" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="88.3,224.9 94.0,226.3 99.6,227.8 105.2,229.4 110.9,231.1 116.5,233.0 122.1,234.9 127.8,236.9 133.4,239.0 139.0,241.1 144.7,243.3 150.3,245.5 155.9,247.7 161.6,249.8 167.2,252.0 172.8,254.0 178.5,256.1 184.1,258.0 189.7,259.9 195.4,261.7 201.0,263.3" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="234.8,270.2 240.5,270.8 246.1,271.2 251.7,271.4 257.4,271.4 263.0,271.2" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="279.9,269.6 285.5,268.7 291.2,267.7 296.8,266.5 302.4,265.1 308.1,263.6 313.7,262.0 319.3,260.3 325.0,258.4 330.6,256.5 336.2,254.5 341.9,252.4 347.5,250.2" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="381.3,237.3 386.9,235.3 392.6,233.4 398.2,231.5 403.8,229.7 409.5,228.1 415.1,226.6 420.7,225.2 426.4,224.0 432.0,222.9 437.6,222.0 443.3,221.2 448.9,220.7 454.5,220.3 460.2,220.1 465.8,220.1 471.4,220.3 477.1,220.6 482.7,221.2 488.3,221.9 494.0,222.8" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="527.8,231.3 533.4,233.1 539.0,235.1 544.7,237.1 550.3,239.2 555.9,241.3 561.6,243.5 567.2,245.6 572.8,247.8 578.5,250.0 584.1,252.1 589.7,254.2 595.4,256.2 601.0,258.2 606.6,260.0 612.3,261.8 617.9,263.4 623.5,265.0 629.2,266.3 634.8,267.6 640.5,268.6" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="674.3,271.4 679.9,271.2 685.5,270.8 691.2,270.3 696.8,269.6 702.4,268.7 708.1,267.6 713.7,266.4 719.3,265.0 725.0,263.5 730.6,261.9 736.2,260.1 741.9,258.3 747.5,256.3 753.1,254.3 758.8,252.2 764.4,250.1" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="820.7,229.6 826.4,228.0 832.0,226.5 837.6,225.1 843.3,223.9 848.9,222.8 854.5,221.9 860.2,221.2 865.8,220.6 871.4,220.3 877.1,220.1 882.7,220.1 888.3,220.3 894.0,220.7 899.6,221.2 905.2,221.9 910.9,222.9 916.5,223.9 922.1,225.1 927.8,226.5 933.4,228.0" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="967.2,239.3 972.8,241.5 978.5,243.6 984.1,245.8 989.7,248.0 995.4,250.2 1001.0,252.3 1006.6,254.4 1012.3,256.4 1017.9,258.3 1023.5,260.2 1029.2,261.9 1034.8,263.6 1040.5,265.1 1046.1,266.4 1051.7,267.6 1057.4,268.7 1063.0,269.6 1068.6,270.3 1074.3,270.8 1079.9,271.2" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="1113.7,269.5 1119.3,268.6 1125.0,267.5 1130.6,266.3 1136.2,264.9 1141.9,263.4 1147.5,261.7 1153.1,260.0 1158.8,258.1 1164.4,256.2 1170.0,254.1 1175.7,252.0 1181.3,249.9 1186.9,247.7 1192.6,245.6 1198.2,243.4 1203.8,241.2 1209.5,239.1 1215.1,237.0 1220.7,235.0 1226.4,233.1" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="1260.2,223.8 1265.8,222.7 1271.4,221.9 1277.1,221.1" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="1294.0,220.1 1299.6,220.1 1305.2,220.3 1310.9,220.7 1316.5,221.3 1322.1,222.0 1327.8,222.9 1333.4,224.0 1339.0,225.2 1344.7,226.6 1350.3,228.2 1355.9,229.8 1361.6,231.6 1367.2,233.4 1372.8,235.4" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="1406.6,248.2 1412.3,250.3 1417.9,252.5 1423.5,254.5 1429.2,256.6 1434.8,258.5 1440.5,260.3 1446.1,262.1 1451.7,263.7 1457.4,265.2 1463.0,266.5 1468.6,267.7 1474.3,268.8 1479.9,269.6 1485.5,270.4 1491.2,270.9 1496.8,271.2 1502.4,271.4 1508.1,271.4 1513.7,271.1 1519.3,270.7" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="1553.1,264.8 1558.8,263.2 1564.4,261.6 1570.0,259.8 1575.7,258.0 1581.3,256.0 1586.9,254.0 1592.6,251.9 1598.2,249.7 1603.8,247.6 1609.5,245.4" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="32.0,92.5 37.6,92.2 43.3,91.9 48.9,91.6 54.5,91.2 60.2,90.9 65.8,90.7 71.4,90.4 77.1,90.1 82.7,89.8 88.3,89.6 94.0,89.3 99.6,89.1 105.2,88.9 110.9,88.7 116.5,88.5 122.1,88.3 127.8,88.2 133.4,88.0 139.0,87.9 144.7,87.8 150.3,87.6 155.9,87.6 161.6,87.5 167.2,87.4 172.8,87.4 178.5,87.3 184.1,87.3 189.7,87.3 195.4,87.4 201.0,87.4 206.6,87.4 212.3,87.5 217.9,87.6 223.5,87.7 229.2,87.8 234.8,87.9 240.5,88.1 246.1,88.2 251.7,88.4 257.4,88.6 263.0,88.8 268.6,89.0 274.3,89.2 279.9,89.4 285.5,89.7 291.2,89.9 296.8,90.2 302.4,90.5 308.1,90.8 313.7,91.1 319.3,91.4 325.0,91.7 330.6,92.0 336.2,92.3 341.9,92.7 347.5,93.0 353.1,93.3 358.8,93.7 364.4,94.0 370.0,94.4 375.7,94.7 381.3,95.1 386.9,95.4 392.6,95.8 398.2,96.1 403.8,96.5 409.5,96.8 415.1,97.2 420.7,97.5 426.4,97.8 432.0,98.2 437.6,98.5 443.3,98.8 448.9,99.1 454.5,99.4 460.2,99.7 465.8,100.0 471.4,100.2 477.1,100.5 482.7,100.8 488.3,101.0 494.0,101.2 499.6,101.4 505.2,101.6 510.9,101.8 516.5,102.0 522.1,102.2 527.8,102.3 533.4,102.4 539.0,102.6 544.7,102.7 550.3,102.7 555.9,102.8 561.6,102.9 567.2,102.9 572.8,102.9 578.5,103.0 584.1,102.9 589.7,102.9 595.4,102.9 601.0,102.8 606.6,102.8 612.3,102.7 617.9,102.6 623.5,102.5 629.2,102.3 634.8,102.2 640.5,102.0 646.1,101.9 651.7,101.7 657.4,101.5 663.0,101.3 668.6,101.0 674.3,100.8 679.9,100.6 685.5,100.3 691.2,100.0 696.8,99.7 702.4,99.5 708.1,99.2 713.7,98.9 719.3,98.5 725.0,98.2 730.6,97.9 736.2,97.6 741.9,97.2 747.5,96.9 753.1,96.5 758.8,96.2 764.4,95.8 770.0,95.5 775.7,95.1 781.3,94.8 786.9,94.4 792.6,94.1 798.2,93.7 803.8,93.4 809.5,93.1 815.1,92.7 820.7,92.4 826.4,92.1 832.0,91.7 837.6,91.4 843.3,91.1 848.9,90.8 854.5,90.5 860.2,90.3 865.8,90.0 871.4,89.7 877.1,89.5 882.7,89.3 888.3,89.0 894.0,88.8 899.6,88.6 905.2,88.4 910.9,88.3 916.5,88.1 922.1,88.0 927.8,87.8 933.4,87.7 939.0,87.6 944.7,87.5 950.3,87.5 955.9,87.4 961.6,87.4 967.2,87.3 972.8,87.3 978.5,87.3 984.1,87.4 989.7,87.4 995.4,87.5 1001.0,87.5 1006.6,87.6 1012.3,87.7 1017.9,87.8 1023.5,88.0 1029.2,88.1 1034.8,88.3 1040.5,88.5 1046.1,88.7 1051.7,88.9 1057.4,89.1 1063.0,89.3 1068.6,89.5 1074.3,89.8 1079.9,90.0 1085.5,90.3 1091.2,90.6 1096.8,90.9 1102.4,91.2 1108.1,91.5 1113.7,91.8 1119.3,92.1 1125.0,92.5 1130.6,92.8 1136.2,93.1 1141.9,93.5 1147.5,93.8 1153.1,94.2 1158.8,94.5 1164.4,94.9 1170.0,95.2 1175.7,95.6 1181.3,95.9 1186.9,96.3 1192.6,96.6 1198.2,96.9 1203.8,97.3 1209.5,97.6 1215.1,98.0 1220.7,98.3 1226.4,98.6 1232.0,98.9 1237.6,99.2 1243.3,99.5 1248.9,99.8 1254.5,100.1 1260.2,100.3 1265.8,100.6 1271.4,100.8 1277.1,101.1 1282.7,101.3 1288.3,101.5 1294.0,101.7 1299.6,101.9 1305.2,102.1 1310.9,102.2 1316.5,102.4 1322.1,102.5 1327.8,102.6 1333.4,102.7 1339.0,102.8 1344.7,102.8 1350.3,102.9 1355.9,102.9 1361.6,102.9 1367.2,103.0 1372.8,102.9 1378.5,102.9 1384.1,102.9 1389.7,102.8 1395.4,102.7 1401.0,102.6 1406.6,102.5 1412.3,102.4 1417.9,102.3 1423.5,102.1 1429.2,102.0 1434.8,101.8 1440.5,101.6 1446.1,101.4 1451.7,101.2 1457.4,100.9 1463.0,100.7 1468.6,100.5 1474.3,100.2 1479.9,99.9 1485.5,99.6 1491.2,99.3 1496.8,99.0 1502.4,98.7 1508.1,98.4 1513.7,98.1 1519.3,97.8 1525.0,97.4 1530.6,97.1 1536.2,96.8 1541.9,96.4 1547.5,96.1 1553.1,95.7 1558.8,95.4 1564.4,95.0 1570.0,94.7 1575.7,94.3 1581.3,94.0 1586.9,93.6 1592.6,93.3 1598.2,92.9 1603.8,92.6 1609.5,92.3 1615.1,91.9 1620.7,91.6 1626.4,91.3 1632.0,91.0" fill="none" stroke="#1C1B24" stroke-width="3"/><polyline points="32.0,309.6 37.6,309.3 43.3,309.0 48.9,308.7 54.5,308.4 60.2,308.1 65.8,307.8 71.4,307.5 77.1,307.1 82.7,306.8 88.3,306.5 94.0,306.1 99.6,305.8 105.2,305.4 110.9,305.1 116.5,304.7 122.1,304.4 127.8,304.0 133.4,303.7 139.0,303.3 144.7,303.0 150.3,302.6 155.9,302.3 161.6,302.0 167.2,301.6 172.8,301.3 178.5,301.0 184.1,300.7 189.7,300.4 195.4,300.1 201.0,299.9 206.6,299.6 212.3,299.3 217.9,299.1 223.5,298.9 229.2,298.7 234.8,298.4 240.5,298.3 246.1,298.1 251.7,297.9 257.4,297.8 263.0,297.6 268.6,297.5 274.3,297.4 279.9,297.3 285.5,297.2 291.2,297.1 296.8,297.1 302.4,297.1 308.1,297.0 313.7,297.0 319.3,297.1 325.0,297.1 330.6,297.1 336.2,297.2 341.9,297.3 347.5,297.4 353.1,297.5 358.8,297.6 364.4,297.8 370.0,297.9 375.7,298.1 381.3,298.3 386.9,298.4 392.6,298.7 398.2,298.9 403.8,299.1 409.5,299.3 415.1,299.6 420.7,299.9 426.4,300.1 432.0,300.4 437.6,300.7 443.3,301.0 448.9,301.3 454.5,301.6 460.2,302.0 465.8,302.3 471.4,302.6 477.1,303.0 482.7,303.3 488.3,303.7 494.0,304.0 499.6,304.4 505.2,304.7 510.9,305.1 516.5,305.4 522.1,305.8 527.8,306.1 533.4,306.5 539.0,306.8 544.7,307.1 550.3,307.5 555.9,307.8 561.6,308.1 567.2,308.4 572.8,308.7 578.5,309.0 584.1,309.3 589.7,309.6 595.4,309.9 601.0,310.2 606.6,310.4 612.3,310.7 617.9,310.9 623.5,311.1 629.2,311.3 634.8,311.5 640.5,311.7 646.1,311.8 651.7,312.0 657.4,312.1 663.0,312.2 668.6,312.4 674.3,312.4 679.9,312.5 685.5,312.6 691.2,312.6 696.8,312.7 702.4,312.7 708.1,312.7 713.7,312.6 719.3,312.6 725.0,312.6 730.6,312.5 736.2,312.4 741.9,312.3 747.5,312.2 753.1,312.1 758.8,311.9 764.4,311.8 770.0,311.6 775.7,311.4 781.3,311.2 786.9,311.0 792.6,310.8 798.2,310.6 803.8,310.3 809.5,310.1 815.1,309.8 820.7,309.5 826.4,309.2 832.0,308.9 837.6,308.6 843.3,308.3 848.9,308.0 854.5,307.7 860.2,307.3 865.8,307.0 871.4,306.7 877.1,306.3 882.7,306.0 888.3,305.6 894.0,305.3 899.6,304.9 905.2,304.6 910.9,304.2 916.5,303.9 922.1,303.5 927.8,303.2 933.4,302.8 939.0,302.5 944.7,302.2 950.3,301.9 955.9,301.5 961.6,301.2 967.2,300.9 972.8,300.6 978.5,300.3 984.1,300.0 989.7,299.8 995.4,299.5 1001.0,299.3 1006.6,299.0 1012.3,298.8 1017.9,298.6 1023.5,298.4 1029.2,298.2 1034.8,298.0 1040.5,297.8 1046.1,297.7 1051.7,297.6 1057.4,297.4 1063.0,297.3 1068.6,297.3 1074.3,297.2 1079.9,297.1 1085.5,297.1 1091.2,297.1 1096.8,297.0 1102.4,297.1 1108.1,297.1 1113.7,297.1 1119.3,297.2 1125.0,297.2 1130.6,297.3 1136.2,297.4 1141.9,297.5 1147.5,297.7 1153.1,297.8 1158.8,298.0 1164.4,298.1 1170.0,298.3 1175.7,298.5 1181.3,298.7 1186.9,299.0 1192.6,299.2 1198.2,299.4 1203.8,299.7 1209.5,300.0 1215.1,300.2 1220.7,300.5 1226.4,300.8 1232.0,301.1 1237.6,301.4 1243.3,301.8 1248.9,302.1 1254.5,302.4 1260.2,302.8 1265.8,303.1 1271.4,303.4 1277.1,303.8 1282.7,304.1 1288.3,304.5 1294.0,304.8 1299.6,305.2 1305.2,305.5 1310.9,305.9 1316.5,306.2 1322.1,306.6 1327.8,306.9 1333.4,307.3 1339.0,307.6 1344.7,307.9 1350.3,308.2 1355.9,308.6 1361.6,308.9 1367.2,309.2 1372.8,309.4 1378.5,309.7 1384.1,310.0 1389.7,310.3 1395.4,310.5 1401.0,310.7 1406.6,311.0 1412.3,311.2 1417.9,311.4 1423.5,311.6 1429.2,311.7 1434.8,311.9 1440.5,312.0 1446.1,312.2 1451.7,312.3 1457.4,312.4 1463.0,312.5 1468.6,312.5 1474.3,312.6 1479.9,312.6 1485.5,312.7 1491.2,312.7 1496.8,312.7 1502.4,312.6 1508.1,312.6 1513.7,312.5 1519.3,312.5 1525.0,312.4 1530.6,312.3 1536.2,312.2 1541.9,312.0 1547.5,311.9 1553.1,311.7 1558.8,311.5 1564.4,311.4 1570.0,311.2 1575.7,310.9 1581.3,310.7 1586.9,310.5 1592.6,310.2 1598.2,310.0 1603.8,309.7 1609.5,309.4 1615.1,309.1 1620.7,308.8 1626.4,308.5 1632.0,308.2" fill="none" stroke="#1C1B24" stroke-width="3"/><ellipse cx="268.6" cy="225.1" rx="36.1" ry="35.7" fill="#FDFCF9" stroke="#6E4FC9" stroke-width="5" stroke-dasharray="7 5"/><ellipse cx="775.7" cy="200.0" rx="39.4" ry="39.0" fill="#FDFCF9" stroke="#6E4FC9" stroke-width="5" stroke-dasharray="7 5"/><ellipse cx="1282.7" cy="174.9" rx="36.1" ry="35.7" fill="#FDFCF9" stroke="#6E4FC9" stroke-width="5" stroke-dasharray="7 5"/><ellipse cx="527.8" cy="273.6" rx="21.4" ry="21.2" fill="#FDFCF9" stroke="#6E4FC9" stroke-width="5" stroke-dasharray="7 5"/><ellipse cx="1023.5" cy="126.4" rx="21.4" ry="21.2" fill="#FDFCF9" stroke="#6E4FC9" stroke-width="5" stroke-dasharray="7 5"/><circle cx="730.6" cy="200.0" r="9" fill="#D9731A"/></svg>
+<p class="tag t-lav" style="position:absolute;left:99px;top:420px;width:340px;text-align:center">LAVENDER · +45 m</p>
+<p class="tag t-mint" style="position:absolute;left:606px;top:420px;width:340px;text-align:center">MINT · 0 m</p>
+<p class="tag t-sage" style="position:absolute;left:1113px;top:420px;width:340px;text-align:center">SAGE · −45 m</p>
+</div>
+<div class="cols" style="margin-top:32px">
+<p style="flex:1"><b>Rod walls</b> · 3,853 rods at 0.16 m spacing, 2.35–3.4 m tall; openings every 13 m lead into side pockets.</p>
+<p style="flex:1"><b>Slat cocoons</b> · 4,331 slats in 19–26 rings; doors along the path; 2 small cocoons in the transitions.</p>
+<p style="flex:1"><b>Start</b> (orange dot) · just outside the Mint cocoon, facing Sage; Lavender behind.</p>
+</div>
+<aside>Plan drawn from the prototype’s own geometry functions; the cross-section is stretched 1.8× for legibility.</aside>
+</section>
+<section id="renders" class="dark">
+<div class="bar"></div>
+<p class="eyebrow">05 · SPATIAL STUDIES · PROTOTYPE VIEWS</p>
+<h2>Inside the scent spaces</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px"><img src="img/mint_pod.png" alt="Inside the yellow Mint slat cocoon looking at the breathing focus ring" class="shot" style="width:820px;height:260px"><p class="caption">Mint cocoon: slat canopy and the breathing focus ring</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><img src="img/lavender_pod.png" alt="Purple Lavender cocoon breathing blue and purple mist among rod walls" class="shot" style="width:820px;height:260px"><p class="caption">Lavender: walls breathe blue–purple mist</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><img src="img/sage_transition.png" alt="Green rod walls in the Mint to Sage transition under a warm sun glow" class="shot" style="width:820px;height:260px"><p class="caption">Mint → Sage: yellow sky, green rods, the sun appears</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><img src="img/mint_burst.png" alt="Yellow mist bursting from the Mint cocoon after a touch" class="shot" style="width:820px;height:260px"><p class="caption">Touch: a yellow scent burst from the Mint walls</p></div>
+</div>
+</section>
+
+<section id="scenario">
+<div class="bar"></div>
+<p class="eyebrow">05 · INTERACTION SCENARIO</p>
+<h2>A walk through the three scents</h2>
+<div class="cols" style="gap:24px">
+<div class="card top-mint"><p class="big t-mint">1</p><h3>Arrive</h3><p>Stand at the Mint door. Yellow haze, no sound. The ring breathes at 6 per minute: you slow down and focus.</p></div>
+<div class="card top-mint"><p class="big t-mint">2</p><h3>Touch</h3><p>Push a slat. It gives way and springs back; yellow mist and a deep breath of sound come out where you touched.</p></div>
+<div class="card top-lav"><p class="big t-lav">3</p><h3>Drift</h3><p>Pinch to walk back. Cyan, then blue and purple; a far sea rises as the colour deepens. The rod tops swell like waves.</p></div>
+<div class="card top-sage"><p class="big t-sage">4</p><h3>Recall</h3><p>Turn and walk to Sage: green rods, an orange sun, its particles drifting in, a distant forest. Sit in the cocoon.</p></div>
+</div>
+<aside>Each step is a visitor action and a system response; the same scenario runs on desktop with the webcam or keyboard, and on Quest 3 with hand tracking.</aside>
+</section>
+
+<section id="system" class="dark">
+<div class="bar"></div>
+<p class="eyebrow">06 · SYSTEM LOGIC</p>
+<h2>Input → processing → state → output</h2>
+<div style="display:flex;align-items:stretch;gap:16px">
+<div class="card" style="padding:28px"><p class="tag" style="color:#B7A4F0">INPUT</p><p><b>Quest 3:</b> 25 native hand joints per hand</p><p><b>Desktop:</b> webcam, 21 MediaPipe landmarks</p><p><b>Fallback:</b> keyboard, mouse, click</p></div>
+<div style="display:flex;align-items:center"><x-shape kind="arrow-right" style="width:48px;height:24px;background:#B9B6C8"></x-shape></div>
+<div class="card" style="padding:28px"><p class="tag" style="color:#B7A4F0">PROCESSING</p><p>Joints mapped to one 21-point hand</p><p>Distances ÷ palm length</p><p>Pinch and fist classifiers with hysteresis</p><p>Contact solver on 8,184 wall elements</p></div>
+<div style="display:flex;align-items:center"><x-shape kind="arrow-right" style="width:48px;height:24px;background:#B9B6C8"></x-shape></div>
+<div class="card" style="padding:28px"><p class="tag" style="color:#B7A4F0">STATE</p><p>Position z → scent weights w(z)</p><p>Continuous hue palette</p><p>Sound levels per scent</p><p>Wall displacement and springs</p></div>
+<div style="display:flex;align-items:center"><x-shape kind="arrow-right" style="width:48px;height:24px;background:#B9B6C8"></x-shape></div>
+<div class="card" style="padding:28px;border-color:#6E4FC9"><p class="tag" style="color:#F2CF4A">OUTPUT</p><p>Walking and turning</p><p>Walls give way and wobble back</p><p>Scent mist plumes</p><p>Deep, distant sound</p><p>Colour of floor, haze, sky</p></div>
+</div>
+<p class="lead" style="margin-top:40px;width:1600px">w(z) = 1 − smoothstep(10 m, 34 m, |z − core|). One function drives colour, mist, sound and the sun, so every channel changes together.</p>
+</section>
+
+<section id="io">
+<div class="bar"></div>
+<p class="eyebrow">06 · INPUT–OUTPUT RELATIONSHIPS</p>
+<h2>Responsive behaviours</h2>
+<table>
+<tr><th style="width:28%">Input</th><th style="width:36%">Processing</th><th style="width:36%">Output</th></tr>
+<tr><td>Thumb + index pinch</td><td>Ratio below 0.20 (Quest) or 0.28 (webcam), held 40 ms</td><td>Walk forward 1.4 m/s in head direction</td></tr>
+<tr><td>Thumb + pinky / ring</td><td>Same rule; opposite turns cancel</td><td>Turn right / left 45°/s</td></tr>
+<tr><td>Fist</td><td>Curl ratio below 1.08 for 3 frames</td><td>Blocks walking, so gestures never collide</td></tr>
+<tr><td>Hand within 13 cm of a rod or slat</td><td>Kinematic push, spring k = 38, light damping</td><td>Wall gives way and wobbles back; 8–28 mist clouds; deep breath sound panned to the touch</td></tr>
+<tr><td>Hand moving through mist</td><td>Palm velocity within 0.5 m</td><td>Mist is stirred</td></tr>
+<tr><td>Position along the path</td><td>w(z) per scent</td><td>Colour, haze, sea / forest volume, sun particles</td></tr>
+<tr><td>Time</td><td>85 clouds/s from walls within 13 m</td><td>Constant scent diffusion</td></tr>
+</table>
+</section>
+
+<section id="prototype" class="dark">
+<div class="bar"></div>
+<p class="eyebrow">06 · DIGITAL PROTOTYPE · DESKTOP AND QUEST 3</p>
+<h2>One page, two ways in</h2>
+<div class="cols" style="gap:48px">
+<div class="col" style="flex:1.15">
+<img src="img/desktop_panel.png" alt="Desktop prototype with control panel, scent mix bars and the Mint space" class="shot" style="width:900px;height:506px;object-fit:contain;background:#26252F">
+<p class="caption">Desktop: scent mix bars, camera, sound and quick travel to each space.</p>
+</div>
+<div class="col">
+<div class="card"><p class="k">Desktop (primary)</p><p>Chrome or Edge; webcam hand tracking, keyboard W/A/S/D, mouse look, click to push a wall.</p></div>
+<div class="card"><p class="k">Quest 3</p><p>Same HTTPS link in Quest Browser → Enter VR; native hand tracking, local-floor, 1:1 scale.</p></div>
+<div class="card"><p class="k">Stack and delivery</p><p>three.js r170, MediaPipe 0.10.14, Web Audio, WebXR. GitHub Pages site and a one-file HTML.</p></div>
+</div>
+</div>
+</section>
+
+<section id="next">
+<div class="bar"></div>
+<p class="eyebrow">LIMITS AND NEXT STEPS</p>
+<h2>What we can claim, and what comes next</h2>
+<div class="cols">
+<div class="card"><p class="k">Limits we state openly</p><p>One participant, one session, fixed order, no scent-free baseline, no washout, no time markers. The EEG headset’s indices are proprietary; the mapping is a design decision, not a proof of effect.</p></div>
+<div class="card"><p class="k">Next session protocol</p><p>Use the whole shared EEG pool; 60 s baseline; Latin-square order; 30–60 s clean air; event markers; 1–7 ratings of intensity, pleasantness and familiarity; free-text memories.</p></div>
+<div class="card"><p class="k">Prototype and ethics</p><p>Test on Quest 3 for comfort, frame rate and touch feel. Publish only the pseudonymous ID and derived window means; keep raw EEG and personal memories access-controlled.</p></div>
+</div>
+</section>
+
+<section id="sources" class="dark">
+<div class="bar"></div>
+<p class="eyebrow">SOURCES</p>
+<div class="cols" style="gap:56px">
+<div class="col" style="gap:14px">
+<p>Bobei, Cîrneci &amp; Podina (2026). Is the Proust phenomenon fact or fiction? Psychonomic Bulletin &amp; Review.</p>
+<p>Chiera et al. (2024). An overview on olfaction in the biological, analytical, computational and machine learning fields. Archiv der Pharmazie.</p>
+<p>Greco-Vuilloud et al. (2025). What makes a scent trigger a memory? iScience 29(1).</p>
+<p>Herz (2016). The role of odor-evoked memory in psychological and physiological health. Brain Sciences 6(3).</p>
+<p>Kontaris, East &amp; Wilson (2020). Behavioral and neurobiological convergence of odor, mood and emotion. Front. Behav. Neurosci. 14:35.</p>
+<p>Larsson et al. (2014). Olfactory LOVER. Frontiers in Psychology 5:312.</p>
+<p>Moss et al. (2003). Lavender and rosemary aromas, cognition and mood. Int. J. Neuroscience.</p>
+</div>
+<div class="col" style="gap:14px">
+<p>Moss et al. (2008). Peppermint and ylang-ylang aromas. Int. J. Neuroscience 118(1).</p>
+<p>Moss et al. (2010). Aromas of Salvia species on memory and mood. Hum. Psychopharmacol. 25(5).</p>
+<p>Pannunzi &amp; Nowotny (2019). Odor stimuli: not just chemical identity. Front. Physiol. 10:1428.</p>
+<p>Sayorwan et al. (2012). Lavender oil inhalation, ANS and brain activity. J. Med. Assoc. Thai. 95(4).</p>
+<p>Sharmeen et al. (2021). Essential oils as natural sources of fragrance compounds. Molecules 26(3).</p>
+<p>Sowndhararajan &amp; Kim (2016). Fragrances and human EEG. Sci. Pharm. 84(4).</p>
+<p>Tildesley et al. (2003; 2005). Salvia lavandulaefolia and memory. Pharmacol. Biochem. Behav.; Physiol. Behav.</p>
+<p>ISO 856:2006 (peppermint oil); ISO 3515 (lavender oil). Project precedents: Random International, PluginHUMAN, Marshmallow Laser Feast, Olafur Eliasson.</p>
+</div>
+</div>
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="hud"><button id="prev" type="button" aria-label="Previous slide">←</button><span id="count"></span><button id="next" type="button" aria-label="Next slide">→</button><button id="nbtn" type="button">Notes (N)</button><a href="../" style="color:#b7a4f0">Open the space</a></div>
+<script>
+{
+const S=[...document.querySelectorAll('#stage>section')],stage=document.getElementById('stage'),cnt=document.getElementById('count'),notes=document.getElementById('notes');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.replace('#slide-',''))||1)-1)),showNotes=false;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+k+') translate(-50%,-50%)';stage.style.left='50%';stage.style.top='50%';stage.style.transformOrigin='0 0';stage.style.transform='translate('+(-960*k)+'px,'+(-540*k)+'px) scale('+k+')'}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));cnt.textContent=(i+1)+' / '+S.length;const a=S[i].querySelector('aside');notes.textContent=a?a.textContent:'(no notes)';notes.style.display=showNotes?'block':'none';history.replaceState(null,'','#slide-'+(i+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);else if(e.key==='n'||e.key==='N'){showNotes=!showNotes;show(i)}else if(e.key==='f'||e.key==='F'){document.documentElement.requestFullscreen?.().catch(()=>{})}});
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('nbtn').onclick=()=>{showNotes=!showNotes;show(i)};
+stage.addEventListener('click',()=>show(i+1));
+fit();show(i);
+}
+</script></body></html>

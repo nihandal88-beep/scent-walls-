@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scent Space · Mint, Lavender, Sage</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <aside id="panel">
+    <div class="kick">SCENT SPACE · EEG-INFORMED</div>
+    <h1>Mint, Lavender, Sage</h1>
+    <p class="lede">A labyrinth of rod walls and slat cocoons. The walls breathe scent as coloured mist; push them with your hands and they give way and release more. Colours flow like a rainbow between the spaces; deep, distant sounds are clearest where each colour is strongest.</p>
+
+    <div class="now">You are in <b id="zone-name" data-zone="mint">Mint</b></div>
+    <div class="mix">
+      <div class="mrow"><span>Lavender</span><div class="track"><b id="bar-lavender" class="lav"></b></div><em id="val-lavender">0%</em></div>
+      <div class="mrow"><span>Mint</span><div class="track"><b id="bar-mint" class="mint"></b></div><em id="val-mint">0%</em></div>
+      <div class="mrow"><span>Sage</span><div class="track"><b id="bar-sage" class="sage"></b></div><em id="val-sage">0%</em></div>
+    </div>
+
+    <div class="buttons">
+      <button id="btn-vr" type="button" class="primary" disabled>Checking VR…</button>
+      <button id="btn-start" type="button">Start Camera</button>
+      <button id="btn-stop" type="button" disabled>Stop Camera</button>
+      <button id="btn-sound" type="button">Sound</button>
+      <button id="btn-reset" type="button">Reset Position</button>
+    </div>
+    <p id="message" role="status" aria-live="polite">Loading…</p>
+    <p class="pres"><a href="./presentation/">Open the project presentation →</a></p>
+
+    <details open>
+      <summary>Go to a space</summary>
+      <div class="go">
+        <button type="button" data-go="lavender" class="lav">Lavender</button>
+        <button type="button" data-go="mint" class="mint">Mint</button>
+        <button type="button" data-go="sage" class="sage">Sage</button>
+      </div>
+    </details>
+
+    <details>
+      <summary>The three spaces</summary>
+      <dl class="zones">
+        <dt class="mint">Mint · yellow</dt><dd>The scent with the strongest response. A tall slat cocoon with benches and one breathing focus ring at eye height. Silence, for focus.</dd>
+        <dt class="lav">Lavender · blue and purple</dt><dd>Rod walls rising and falling like wave crests around a cocoon. A slow, deep sea far away.</dd>
+        <dt class="sage">Sage · green and orange</dt><dd>Warm cocoon under a low orange light whose particles drift in. A distant forest: low wind, muffled leaves, far birds.</dd>
+      </dl>
+    </details>
+
+    <details>
+      <summary>Hands &amp; controls</summary>
+      <ul class="help">
+        <li><b>Thumb + index</b> pinch: walk forward</li>
+        <li><b>Thumb + pinky</b>: turn right · <b>thumb + ring</b>: turn left</li>
+        <li><b>Release</b>: stop</li>
+        <li><b>Push a wall</b> with your hand: it gives way, springs back and releases scent mist</li>
+        <li><b>Move your hand through mist</b> to stir it</li>
+        <li>Desktop without camera: <b>click a wall</b> (within 6 m) to push it</li>
+        <li>Keyboard: W/S move, A/D turn, Shift faster, R reset · drag to look</li>
+      </ul>
+      <label>Walk speed <span id="walk-val"></span><input id="walk" type="range" min="0.4" max="4" step="0.1"></label>
+      <label>Volume<input id="vol" type="range" min="0" max="1" step="0.05"></label>
+    </details>
+
+    <details>
+      <summary>Status</summary>
+      <dl id="status"></dl>
+    </details>
+  </aside>
+
+  <div id="cam" hidden>
+    <video id="video" playsinline muted></video>
+    <canvas id="overlay"></canvas>
+    <div id="cam-gesture">STOP</div>
+  </div>
+
+  <noscript>This experience needs JavaScript.</noscript>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
